@@ -18,6 +18,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 public enum FloatingLyricApp {
     @MainActor
     public static func run() {
+        if SingleInstance.yieldToExistingCopy() { return }
         let app = NSApplication.shared
         let delegate = AppDelegate()
         app.delegate = delegate
